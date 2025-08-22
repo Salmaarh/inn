@@ -1,0 +1,101 @@
+<div class="container mx-auto p-6 bg-white rounded-2xl shadow-2xl">
+
+  <h2 class="text-3xl font-extrabold mb-6 text-magenta-600">Gestion des Scénarios</h2>
+
+  <!-- Sélection du service -->
+  <div class="mb-6 flex flex-wrap items-center gap-4">
+    <label class="font-semibold text-gray-700">Sélectionner un service :</label>
+
+    <select [(ngModel)]="selectedServiceKey" (change)="loadScenarios()" name="serviceSelect"
+      class="border-2 border-magenta-500 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-magenta-400">
+      <option *ngFor="let service of webservices" [value]="service.name">
+        {{ service.name }}
+      </option>
+    </select>
+
+    <button (click)="addServicePrompt()"
+      class="bg-magenta-500 hover:bg-magenta-600 text-white px-4 py-2 rounded-lg font-semibold transition">
+      + Ajouter Service
+    </button>
+  </div>
+
+  <!-- Liste des scénarios -->
+  <h3 class="text-2xl font-semibold mb-3 text-gray-800">Scénarios disponibles</h3>
+  <table *ngIf="scenario?.length > 0; else noScenarios" class="min-w-full border-collapse mb-6 shadow-sm">
+    <thead>
+      <tr>
+        <th class="border px-4 py-2">Nom</th>
+        <th class="border px-4 py-2">Description</th>
+        <th class="border px-4 py-2">Action</th>
+      </tr>
+    </thead>
+    <tbody class="bg-white text-gray-800">
+      <tr *ngFor="let scenario of scenarios; let i = index" class="hover:bg-magenta-50 transition duration-200">
+        <td class="border px-4 py-2 font-medium">{{ scenario.name }}</td>
+        <td class="border px-4 py-2 text-gray-600">{{ scenario.description }}</td>
+        <td class="border px-4 py-2">
+          <button (click)="executeScenario(i)"
+            class="bg-magenta-500 hover:bg-magenta-600 text-white px-4 py-1 rounded-lg transition shadow-sm">
+            Exécuter
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noScenarios>
+    <p class="text-gray-500 italic">Aucun scénario disponible pour ce service.</p>
+  </ng-template>
+
+  <!-- Résultat d'exécution -->
+  <div *ngIf="executionResult"
+    class="p-4 mb-6 bg-magenta-50 border-l-4 border-magenta-500 text-magenta-700 rounded-lg shadow-md">
+    <strong>Résultat:</strong> {{ executionResult }}
+  </div>
+
+  <!-- Ajouter un scénario -->
+  <h3 class="text-2xl font-semibold mb-3 text-gray-800">Ajouter un scénario</h3>
+  <form (ngSubmit)="saveScenario()" #scenarioForm="ngForm" class="mb-6 flex flex-wrap gap-4 items-center">
+    <input [(ngModel)]="newScenario.serviceKey" name="serviceKey" placeholder="Service Key" required
+      class="border-2 border-magenta-500 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-magenta-400" />
+    <input [(ngModel)]="newScenario.name" name="name" placeholder="Nom" required
+      class="border-2 border-magenta-500 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-magenta-400" />
+    <input [(ngModel)]="newScenario.description" name="description" placeholder="Description"
+      class="border-2 border-magenta-500 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-magenta-400" />
+    <button type="submit" [disabled]="!scenarioForm.valid"
+      class="bg-magenta-500 hover:bg-magenta-600 text-white px-6 py-2 rounded-lg font-semibold transition shadow-md">
+      Enregistrer
+    </button>
+  </form>
+
+  <!-- Logs -->
+  <h3 class="text-2xl font-semibold mb-3 text-gray-800">Logs d'exécution</h3>
+  <table class="min-w-full border-collapse shadow-sm" *ngIf="log?.length > 0; else noLogs">
+    <thead class="bg-magenta-500 text-white">
+      <tr>
+        <th class="border px-4 py-2">Service</th>
+        <th class="border px-4 py-2">Scénario</th>
+        <th class="border px-4 py-2">Date</th>
+        <th class="border px-4 py-2">Statut</th>
+        <th class="border px-4 py-2">Message</th>
+      </tr>
+    </thead>
+    <tbody class="bg-white text-gray-800">
+      <tr *ngFor="let log of logs" class="hover:bg-magenta-50 transition duration-200">
+        <td class="border px-4 py-2 font-medium">{{ log.serviceKey }}</td>
+        <td class="border px-4 py-2">{{ log.scenarioName }}</td>
+        <td class="border px-4 py-2">{{ log.executionTime }}</td>
+        <td class="border px-4 py-2"
+          [ngClass]="{'text-green-600': log.status==='SUCCESS','text-red-600': log.status==='FAIL'}">
+          {{ log.status }}
+        </td>
+        <td class="border px-4 py-2">{{ log.message }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noLogs>
+    <p class="text-gray-500 italic">Aucun log disponible.</p>
+  </ng-template>
+
+</div>

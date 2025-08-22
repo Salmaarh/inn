@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard INWI - Interface Moderne</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+   
+</head>
+<app-sidebar> </app-sidebar> <!--  This will display your sidebar -->
+<router-outlet></router-outlet> <!-- Your page content -->
+
+<body>
+    
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1>Dashboard</h1>
+                    <p>Tableau de bord des performances et statistiques en temps réel</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary" click="refreshData()">
+                        <i class="fas fa-sync-alt"></i>
+                        <span>Actualiser</span>
+                    </button>
+                    <div class="profile-avatar" click="showProfile()">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Grid -->
+            <section class="stats-grid">
+                <div class="stat-card" click="navigateTo('list-team')">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="card-value">2,847</div>
+                    <div class="card-label">Utilisateurs Actifs</div>
+                    <div class="card-trend trend-positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+12.5% ce mois</span>
+                    </div>
+                </div>
+
+                <div class="stat-card" click="navigateTo('services')">
+                    <div class="card-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div class="card-value">99.8%</div>
+                    <div class="card-label">Disponibilité</div>
+                    <div class="card-trend trend-positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+0.3% ce mois</span>
+                    </div>
+                </div>
+
+                <div class="stat-card" click="navigateTo('reports')">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="card-value">1,234</div>
+                    <div class="card-label">Requêtes/min</div>
+                    <div class="card-trend trend-positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+8.7% ce mois</span>
+                    </div>
+                </div>
+
+                <div class="stat-card" click="navigateTo('logs')">
+                    <div class="card-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="card-value">12</div>
+                    <div class="card-label">Alertes Actives</div>
+                    <div class="card-trend trend-negative">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>-25% ce mois</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">Évolution du Trafic</div>
+                            <div class="chart-subtitle">Données des 6 derniers mois</div>
+                        </div>
+                        <select class="chart-filter">
+                            <option>6 mois</option>
+                            <option>3 mois</option>
+                            <option>1 mois</option>
+                        </select>
+                    </div>
+                    <div class="chart-visual">
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 60%"></div>
+                            <div class="bar-label">Jan</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 75%"></div>
+                            <div class="bar-label">Fév</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 85%"></div>
+                            <div class="bar-label">Mar</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 70%"></div>
+                            <div class="bar-label">Avr</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 90%"></div>
+                            <div class="bar-label">Mai</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 100%"></div>
+                            <div class="bar-label">Juin</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <!-- Actions Rapides -->
+<div class="chart-card">
+    <div class="chart-header">
+        <div>
+            <div class="chart-title">Actions Rapides</div>
+            <div class="chart-subtitle">Raccourcis fréquents</div>
+        </div>
+    </div>
+    <div class="quick-actions">
+    <!-- Nouvel utilisateur -->
+    <div class="action-btn" (click)="navigateToPage('list-team')">
+        <div class="action-icon">
+            <i class="fas fa-user-plus"></i>
+        </div>
+        <div class="action-label">Nouvel utilisateur</div>
+    </div>
+
+    <!-- Configuration (Téléchargement) -->
+    <div class="action-btn" (click)="downloadFile('/assets/Guide informatif.docx')">
+        <div class="action-icon">
+            <i class="fas fa-cog"></i>
+        </div>
+        <div class="action-label">Configuration</div>
+    </div>
+
+    <!-- Exporter -->
+    <div class="action-btn" (click)="navigateToPage('/rapports')">
+        <div class="action-icon">
+            <i class="fas fa-download"></i>
+        </div>
+        <div class="action-label">Exporter</div>
+    </div>
+
+    <!-- Analyser -->
+    <div class="action-btn" (click)="navigateToPage('logs')">
+        <div class="action-icon">
+            <i class="fas fa-search"></i>
+        </div>
+        <div class="action-label">Analyser</div>
+    </div>
+</div>

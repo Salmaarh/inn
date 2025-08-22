@@ -1,0 +1,72 @@
+<div class="container mx-auto p-6 bg-white rounded-2xl shadow-lg">
+
+  <h2 class="text-3xl font-extrabold mb-6 text-magenta-600">Dashboard des Tests</h2>
+
+  <!-- Actions Test -->
+  <div class="mb-6 flex flex-wrap gap-4 items-center">
+    <input type="text" [(ngModel)]="testName" placeholder="Nom du test"
+      class="border-2 border-magenta-500 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-magenta-400"/>
+    <button (click)="runTest()"
+      class="bg-magenta-500 hover:bg-magenta-600 text-white px-6 py-2 rounded-lg font-semibold transition">Exécuter Test</button>
+    <button (click)="downloadPdf()"
+      class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-semibold transition">Télécharger PDF</button>
+  </div>
+
+  <!-- Résultat affiché -->
+  <div *ngIf="runResult" class="mb-6 p-4 border rounded-lg shadow-lg bg-magenta-50 border-magenta-500 text-magenta-700">
+    <h3 class="text-xl font-bold mb-2">Résultat du Test : {{ testName }}</h3>
+    
+    <!-- Statut -->
+    <div class="flex items-center gap-4 mb-2">
+      <span class="font-semibold">Statut:</span>
+      <span [ngClass]="{'text-green-600': runResult.status === 'SUCCESS', 'text-red-600': runResult.status === 'FAIL'}">
+        {{ runResult.status }}
+      </span>
+    </div>
+
+    <!-- Détails -->
+   <div *ngIf="runResult" class="mb-6 p-3 border-l-4 border-magenta-500 bg-magenta-50 text-magenta-700 rounded-lg shadow-sm">
+  <strong>Statut:</strong> {{ runResult.status }} <br>
+  <strong>Début:</strong> {{ runResult.startTime }} <br>
+  <strong>Fin:</strong> {{ runResult.endTime }} <br>
+  <strong>Message:</strong> {{ runResult.message }}
+</div>
+
+
+  <!-- Liste des tests -->
+  <h3 class="text-2xl font-semibold mb-3 text-gray-800">Historique des Tests</h3>
+  <table class="min-w-full border-collapse shadow-sm">
+    <thead class="bg-magenta-500 text-white">
+      <tr>
+        <th class="border px-4 py-2">ID</th>
+        <th class="border px-4 py-2">Nom du Test</th>
+        <th class="border px-4 py-2">Statut</th>
+        <th class="border px-4 py-2">Début</th>
+        <th class="border px-4 py-2">Fin</th>
+        <th class="border px-4 py-2">Erreur</th>
+      </tr>
+    </thead>
+    <tbody class="bg-white text-gray-800">
+      <tr *ngFor="let report of reports" class="hover:bg-magenta-50 transition duration-200">
+        <td class="border px-4 py-2">{{ report.id }}</td>
+        <td class="border px-4 py-2">{{ report.testName }}</td>
+        <td class="border px-4 py-2" [ngClass]="{'text-green-600': report.status==='SUCCESS','text-red-600': report.status==='FAIL'}">{{ report.status }}</td>
+        <td class="border px-4 py-2">{{ report.startTime }}</td>
+        <td class="border px-4 py-2">{{ report.endTime }}</td>
+        <td class="border px-4 py-2">{{ report.errorMessage || '-' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<style>
+  .text-magenta-600 { color: #d63384; }
+  .bg-magenta-50 { background-color: #ffe4f0; }
+  .bg-magenta-500 { background-color: #d63384; }
+  .hover\:bg-magenta-50:hover { background-color: #ffe4f0; }
+  .hover\:bg-magenta-600:hover { background-color: #b12f6b; }
+  .focus\:ring-magenta-400:focus { box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.5); }
+  .text-green-600 { color: #059669; }
+  .text-red-600 { color: #b91c1c; }
+</style>
